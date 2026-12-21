@@ -1,0 +1,107 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio-details-heinz",
+      "destination": "/heinz",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-porsche",
+      "destination": "/porsche",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-la-roche-posay",
+      "destination": "/la-roche-posay",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-friends-with-benefits-britt-and-tess",
+      "destination": "/friends-with-benefits",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-fc-ultrecht",
+      "destination": "/fc-utrecht",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-koopmans",
+      "destination": "/koopmans",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-fc-groningen",
+      "destination": "/fc-groningen",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-napoli",
+      "destination": "/napoli",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-lidl",
+      "destination": "/lidl",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-sam",
+      "destination": "/stichting-sam",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-knvb",
+      "destination": "/knvb",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details-av",
+      "destination": "/aston-villa",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-details",
+      "destination": "/fc-twente",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/services-:name",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/services-details",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
