@@ -614,3 +614,11 @@ canvas[data-globe]{filter:blur(2.2px) saturate(.75) brightness(.92)}
 .work-grid.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.work-grid.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.work-grid.tgrid{grid-template-columns:1fr}}
+/* Hero echt schermvullend: volgende sectie start pas onder de vouw */
+.statement,.c-intro{margin-top:0!important}
+/* Menu op middelgrote schermen niet laten afbreken */
+.nav a{white-space:nowrap}
+@media (max-width:1200px){.nav{gap:20px}.nav a{font-size:14px}}
+@media (max-width:1040px){.nav{gap:14px}.nav a{font-size:13px}.lang-switch{margin-right:8px}}
+/* Inhoud breder op grote schermen, zodat hij beter aansluit op menu en hero */
+.st-inner,.rows-inner,.wrap{max-width:1680px}
