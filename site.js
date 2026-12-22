@@ -120,3 +120,15 @@
     document.documentElement.addEventListener('mouseleave',function(){bc.classList.remove('on')});
   }
 })();
+/* Pitch deck aanvragen: Web3Forms, met mail als terugval */
+(function(){var f=document.querySelector('[data-pitch]');if(!f)return;var NLp=document.documentElement.lang==='nl';var msg=f.querySelector('.pitch-msg'),btn=f.querySelector('button');
+function say(t,err){msg.hidden=false;msg.textContent=t;msg.classList.toggle('err',!!err)}
+f.addEventListener('submit',function(e){e.preventDefault();if(f.botcheck&&f.botcheck.checked)return;
+var d={name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),message:f.message.value.trim()};
+var subj='Pitch deck request: '+d.company+' ('+d.name+')';
+var key=window.PITCH_KEY||'';
+if(!key){location.href='mailto:info@branthlete.nl?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Name: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+'\n\n'+d.message);return}
+btn.disabled=true;say(NLp?'Versturen…':'Sending…');
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:subj,from_name:'Branthlete website',replyto:d.email,name:d.name,company:d.company,email:d.email,message:d.message||'-',page:location.href})})
+.then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.classList.add('sent');say(NLp?'Dank je! We sturen je ons pitch deck zo snel mogelijk.':'Thank you! We’ll send you our pitch deck as soon as possible.')})
+.catch(function(){btn.disabled=false;say(NLp?'Er ging iets mis. Mail ons gerust op info@branthlete.nl.':'Something went wrong. Feel free to email us at info@branthlete.nl.',true)})})})();

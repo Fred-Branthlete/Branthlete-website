@@ -622,3 +622,24 @@ canvas[data-globe]{filter:blur(2.2px) saturate(.75) brightness(.92)}
 @media (max-width:1040px){.nav{gap:14px}.nav a{font-size:13px}.lang-switch{margin-right:8px}}
 /* Inhoud breder op grote schermen, zodat hij beter aansluit op menu en hero */
 .st-inner,.rows-inner,.wrap{max-width:1680px}
+/* Pitch deck aanvragen (About) */
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);padding:clamp(28px,4vw,56px);border-radius:28px;background:#1f1f1f;border:1px solid rgba(255,253,245,.1)}
+.pitch-txt h2{font-size:clamp(28px,3.2vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+.pitch-txt p:not(.eyebrow){margin-top:20px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:rgba(255,253,245,.72);max-width:44ch}
+.pitch-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.pitch-form label{display:grid;gap:8px;font-size:13px;font-weight:600}
+.pitch-form label span{opacity:.6}
+.pitch-form .full,.pitch-form button,.pitch-msg{grid-column:1/-1}
+.pitch-form input,.pitch-form textarea{width:100%;font:inherit;font-size:16px;color:var(--wit);background:transparent;border:1.5px solid rgba(255,253,245,.3);border-radius:14px;padding:13px 16px;resize:vertical}
+.pitch-form input::placeholder,.pitch-form textarea::placeholder{color:rgba(255,253,245,.4)}
+.pitch-form input:focus,.pitch-form textarea:focus{outline:none;border-color:var(--wit)}
+.pitch-form button{justify-self:start;border:0;cursor:pointer;margin-top:6px}
+.pitch-form button[disabled]{opacity:.6;cursor:wait}
+.pitch-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pitch-msg{font-size:15px;font-weight:600}
+.pitch-msg.err{color:#FFA541}
+.pitch-form.sent label,.pitch-form.sent button{display:none}
+.pitch-form.sent .pitch-msg{font-size:clamp(18px,1.6vw,22px)}
+.pitch-jump{margin-top:24px}
+@media (max-width:900px){.pitch{grid-template-columns:1fr}}
+@media (max-width:560px){.pitch-form{grid-template-columns:1fr}}
